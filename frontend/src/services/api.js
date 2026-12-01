@@ -2,9 +2,10 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:4000
 const AUTH_BASE_URL = import.meta.env.VITE_AUTH_BASE_URL || "http://localhost:5000/api";
 
 async function request(baseUrl, path, options = {}) {
+  const { headers, ...rest } = options;
   const res = await fetch(`${baseUrl}${path}`, {
-    headers: { "Content-Type": "application/json", ...options.headers },
-    ...options,
+    ...rest,
+    headers: { "Content-Type": "application/json", ...headers },
   });
 
   const data = await res.json().catch(() => null);
